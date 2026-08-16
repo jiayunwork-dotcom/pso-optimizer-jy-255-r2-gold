@@ -136,6 +136,9 @@ func (o *Optimizer) Run(prob *Problem) Result {
 				if p.Position[d] < b.Min {
 					p.Position[d] = b.Min
 				}
+				if p.Position[d] > b.Max {
+					p.Position[d] = b.Max
+				}
 			}
 			fit, objs := o.fitness(prob, p.Position)
 			if fit < p.BestFit {
